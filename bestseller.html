@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Sellers – BookStore</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background: #f4f6f9; }
+
+.page-header {
+  background: linear-gradient(135deg,#1e2a38,#2d3f54);
+  padding: 2.5rem 0; margin-bottom: 2.5rem;
+}
+.page-header h1 { font-family:'Playfair Display',serif; color:#fff; font-size:2rem; }
+.page-header p { color:rgba(255,255,255,.6); margin:0; }
+
+/* ── PODIUM ── */
+.podium-section { margin-bottom: 3rem; }
+.podium-card {
+  background: #fff; border-radius: 14px; padding: 1.5rem;
+  text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  transition: .3s; position: relative; overflow: hidden; height: 100%;
+  text-decoration: none; color: inherit; display: block;
+}
+.podium-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.13); color: inherit; }
+.podium-card.rank-1 { border-top: 4px solid #f59e0b; }
+.podium-card.rank-2 { border-top: 4px solid #9ca3af; }
+.podium-card.rank-3 { border-top: 4px solid #cd7c3f; }
+.rank-badge {
+  position: absolute; top: 14px; left: 14px;
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+}
+.rank-1 .rank-badge { color: #f59e0b; }
+.rank-2 .rank-badge { color: #9ca3af; }
+.rank-3 .rank-badge { color: #cd7c3f; }
+.podium-cover {
+  height: 160px; border-radius: 10px; overflow: hidden;
+  background: #dfe6e9; margin: 0 auto 1rem;
+}
+.podium-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.podium-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:600; color:#1e2a38; margin-bottom:.2rem; }
+.podium-author { font-size:.8rem; color:#888; margin-bottom:.5rem; }
+.podium-price { color:#27ae60; font-weight:700; font-size:.95rem; margin-bottom:.75rem; }
+.sold-count { font-size:.75rem; color:#aaa; margin-bottom:.75rem; }
+.btn-podium {
+  display: block; text-align: center; text-decoration: none;
+  background: #1e2a38; color: #fff;
+  border-radius: 8px; padding: .5rem 1.2rem; font-size: .85rem;
+  transition: .2s; width: 100%;
+}
+.btn-podium:hover { background: #f59e0b; color: #1e2a38; }
+
+/* ── FULL RANKINGS LIST ── */
+.section-heading {
+  font-family:'Playfair Display',serif; font-size:1.5rem; color:#1e2a38;
+  padding-bottom:.5rem; border-bottom:3px solid #f59e0b;
+  display:inline-block; margin-bottom:1.5rem;
+}
+.bs-row {
+  display: grid; grid-template-columns: 50px 80px 1fr auto;
+  gap: 1rem; align-items: center;
+  background: #fff; border-radius: 10px;
+  padding: .9rem 1.2rem; margin-bottom: .75rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  transition: .2s; text-decoration: none; color: inherit;
+}
+.bs-row:hover { box-shadow:0 4px 16px rgba(0,0,0,.1); transform:translateX(4px); border-left:3px solid #f59e0b; color:inherit; }
+.bs-num { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:#ddd; text-align:center; }
+.bs-num.top { color:#f59e0b; }
+.bs-thumb { height:70px; width:56px; border-radius:6px; overflow:hidden; background:#dfe6e9; }
+.bs-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.bs-info-title { font-size:.9rem; font-weight:700; color:#1e2a38; }
+.bs-info-author { font-size:.78rem; color:#888; }
+.bs-info-genre {
+  display:inline-block; margin-top:.3rem;
+  background:#f4f6f9; color:#666; font-size:.7rem; padding:2px 8px; border-radius:10px;
+}
+.bs-actions { display:flex; flex-direction:column; align-items:flex-end; gap:.4rem; }
+.bs-price { color:#27ae60; font-weight:700; font-size:.9rem; }
+.btn-bs {
+  display: inline-block; text-align: center; text-decoration: none;
+  background: #1e2a38; color: #fff;
+  border-radius: 6px; padding: .3rem .8rem; font-size: .78rem;
+  transition: .2s; white-space: nowrap;
+}
+.btn-bs:hover { background: #f59e0b; color: #1e2a38; }
+
+@media(max-width:576px){
+  .bs-row { grid-template-columns: 36px 1fr auto; }
+  .bs-thumb { display: none; }
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle" style="display:none">
+<nav>
+  <a href="homepage.html" class="logo">📚 BookStore</a>
+  <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+  <ul class="nav-links">
+    <li><a href="homepage.html">Home</a></li>
+    <li><a href="categorypage.html">Categories</a></li>
+    <li><a href="bestseller.html" class="active">Best Sellers</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="Cart.html">Cart 🛒</a></li>
+    <li><a href="aboutme.html">About Me</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>🏆 Best Sellers</h1>
+    <p>The books everyone is reading right now</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Top 3 Podium -->
+  <div class="podium-section">
+    <h2 class="section-heading">This Week's Top 3</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <a href="booksdetails.html" class="podium-card rank-1">
+          <span class="rank-badge">#1</span>
+          <div class="podium-cover"><img src="fic2.jpg" alt="The Radaint Dark"></div>
+          <div class="podium-title">The Radiant Dark</div>
+          <div class="podium-author">by A. Oliva</div>
+          <div class="sold-count">📈 2,340 sold this week</div>
+          <div class="podium-price">Nu. 500</div>
+          <a href="Cart.html" class="btn-podium" onclick="event.stopPropagation()">Add to Cart</a>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="booksdetails.html" class="podium-card rank-2">
+          <span class="rank-badge">#2</span>
+          <div class="podium-cover"><img src="sci1.jpg" alt="Red Rising"></div>
+          <div class="podium-title">Red Rising</div>
+          <div class="podium-author">by p. Brown</div>
+          <div class="sold-count">📈 1,890 sold this week</div>
+          <div class="podium-price">Nu. 650</div>
+          <a href="Cart.html" class="btn-podium" onclick="event.stopPropagation()">Add to Cart</a>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="booksdetails.html" class="podium-card rank-3">
+          <span class="rank-badge">#3</span>
+          <div class="podium-cover"><img src="mv3.jpg" alt="Jujutsu Kaisen""></div>
+          <div class="podium-title">Jujutsu Kaisen"</div>
+          <div class="podium-author">by G. Akutami</div>
+          <div class="sold-count">📈 1,560 sold this week</div>
+          <div class="podium-price">Nu. 700</div>
+          <a href="Cart.html" class="btn-podium" onclick="event.stopPropagation()">Add to Cart</a>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Full Rankings -->
+  <h2 class="section-heading">Full Rankings</h2>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num top">#1</div>
+    <div class="bs-thumb"><img src="fic2.jpg" alt="The Radiant Dark"></div>
+    <div><div class="bs-info-title">The Radiant Dark</div><div class="bs-info-author">A.Oliva</div><span class="bs-info-genre">Fiction</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#2</div>
+    <div class="bs-thumb"><img src="sci1.jpg" alt="Red Rising"></div>
+    <div><div class="bs-info-title">Red Rising</div><div class="bs-info-author">P. Brown</div><span class="bs-info-genre">Sci-Fiction</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#3</div>
+    <div class="bs-thumb"><img src="mv3.jpg" alt="Jujutsu Kaisen"></div>
+    <div><div class="bs-info-title">Jujutsu Kaisen, Vol. 1</div><div class="bs-info-author">G. Akutami</div><span class="bs-info-genre">Animation</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#4</div>
+    <div class="bs-thumb"><img src="ch1.jpg" alt="I Am Rebel"></div>
+    <div><div class="bs-info-title">I Am Rebel</div><div class="bs-info-author">R. Montgomery</div><span class="bs-info-genre">Childern</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 550</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#5</div>
+    <div class="bs-thumb"><img src="fic1.jpg" alt="Theo of Golden"></div>
+    <div><div class="bs-info-title">Theo of Golden</div><div class="bs-info-author">T. Aurelius</div><span class="bs-info-genre">Fiction</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#6</div>
+    <div class="bs-thumb"><img src="text3.jpg" alt="The Weaith of Nations"></div>
+    <div><div class="bs-info-title">The Wealth of Nations</div><div class="bs-info-author">A. Smith</div><span class="bs-info-genre">Textbook</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#7</div>
+    <div class="bs-thumb"><img src="nonfic1.jpg" alt="Stop, in the Name of God<"></div>
+    <div><div class="bs-info-title">Stop, in the Name of God<</div><div class="bs-info-author">P. Brown</div><span class="bs-info-genre">Non-Fiction</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 500</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <a href="booksdetails.html" class="bs-row">
+    <div class="bs-num">#8</div>
+    <div class="bs-thumb"><img src="nonfic2.jpg" alt="The Wager"></div>
+    <div><div class="bs-info-title">The Wager</div><div class="bs-info-author">D. Grann</div><span class="bs-info-genre">Non-Fiction</span></div>
+    <div class="bs-actions"><span class="bs-price">Nu. 600</span><a href="Cart.html" class="btn-bs" onclick="event.stopPropagation()">+ Cart</a></div>
+  </a>
+
+  <div style="height:2.5rem;"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="categorypage.html">Categories</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="categorypage.html">New Arrivals</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="categorypage.html">Our Stores</a></li>
+          <li><a href="categorypage.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="categorypage.html">Fiction</a></li>
+          <li><a href="categorypage.html">Non-Fiction</a></li>
+          <li><a href="categorypage.html">Textbooks</a></li>
+          <li><a href="categorypage.html">Childern</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="aboutus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Shipping Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookStore. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

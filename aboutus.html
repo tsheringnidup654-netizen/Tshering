@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – BookStore</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+  body { background: #f9f6f1; display: flex; flex-direction: column; min-height: 100vh; }
+
+  .about-hero {
+    background: linear-gradient(135deg,#1e2a38,#2d3f54);
+    padding: 3rem 0; text-align: center; position: relative; overflow: hidden;
+  }
+  .about-hero h1 { font-family:'Playfair Display',serif; color:#fff; font-size:2.4rem; }
+  .about-hero p { color:rgba(255,255,255,.6); margin-top:.5rem; }
+
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 3rem 1.5rem; gap: 2.5rem;
+    max-width: 780px; margin: 0 auto; width: 100%;
+  }
+
+  .about-card {
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    padding: 2.5rem 2rem; width: 100%;
+  }
+  .about-card h2 {
+    font-family:'Playfair Display',serif; font-size:1.5rem; color:#1e2a38;
+    margin-bottom:.75rem; display:flex; align-items:center; gap:.5rem;
+  }
+  .about-card p { color:#5a5a5a; font-size:.95rem; line-height:1.85; margin-bottom:.75rem; }
+  .about-card p:last-child { margin-bottom:0; }
+  .accent-bar { width:40px; height:3px; background:#f59e0b; border-radius:2px; margin-bottom:1.2rem; }
+
+  /* Team */
+  .team-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:1.2rem; margin-top:1rem; }
+  .team-member { text-align:center; padding:1.2rem .75rem; background:#f9f6f1; border-radius:12px; transition:.2s; }
+  .team-member:hover { background:#fff3cd; transform:translateY(-3px); }
+  .team-avatar {
+    width:64px; height:64px; border-radius:50%; overflow:hidden;
+    margin:0 auto .7rem; background:#dfe6e9;
+  }
+  .team-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+  .team-name { font-weight:700; font-size:.85rem; color:#1e2a38; }
+  .team-role { font-size:.75rem; color:#888; margin-top:.15rem; }
+
+  /* Stats */
+  .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; width:100%; }
+  @media(min-width:600px){ .stats-grid { grid-template-columns:repeat(4,1fr); } }
+  .stat-card { background:#1e2a38; border-radius:12px; padding:1.5rem 1rem; text-align:center; }
+  .stat-card .num { font-family:'Playfair Display',serif; font-size:1.7rem; color:#f59e0b; display:block; }
+  .stat-card .lbl { font-size:.75rem; color:rgba(255,255,255,.55); margin-top:.2rem; }
+
+  /* Contact */
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; margin-top:1rem; }
+  .contact-item { display:flex; align-items:center; gap:.75rem; padding:.85rem 1rem; background:#f9f6f1; border-radius:10px; font-size:.88rem; color:#333; }
+  .contact-item i { color:#f59e0b; width:18px; text-align:center; }
+
+  /* Socials */
+  .socials { display:flex; gap:.75rem; margin-top:1.2rem; flex-wrap:wrap; }
+  .socials a { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#fff; transition:.2s; text-decoration:none; }
+  .socials a:hover { opacity:.85; transform:translateY(-3px); }
+  .fb { background:#1877f2; }
+  .ig { background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%); }
+  .wa { background:#25d366; }
+  .tw { background:#1da1f2; }
+
+  .btn-cta {
+    display:inline-block; background:#f59e0b; color:#1e2a38;
+    padding:.7rem 1.8rem; border-radius:8px; text-decoration:none;
+    font-weight:700; font-size:.92rem; margin-top:1rem; transition:.2s; 
+  }
+  .btn-cta:hover { background:#d97706; color:#1e2a38; }
+  </style>
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle" style="display:none">
+<nav>
+  <a href="homepage.html" class="logo">📚 BookStore</a>
+  <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+  <ul class="nav-links">
+    <li><a href="homepage.html">Home</a></li>
+    <li><a href="categorypage.html">Categories</a></li>
+    <li><a href="bestseller.html">Best Sellers</a></li>
+    <li><a href="aboutus.html" class="active">About Us</a></li>
+    <li><a href="Cart.html">Cart 🛒</a></li>
+    <li><a href="aboutme.html">About Me</a></li>
+  </ul>
+</nav>
+
+<div class="about-hero">
+  <h1>About BookStore</h1>
+  <p>Your home for great stories since 2010</p>
+</div>
+
+<main>
+
+  <div class="about-card">
+    <h2>📖 Our Story</h2>
+    <div class="accent-bar"></div>
+    <p>We're a passionate team of book lovers dedicated to bringing great stories to every reader. From timeless classics to the latest releases, we've got something for everyone in every genre.</p>
+    <p>Founded in 2010, our bookstore has grown into a trusted community space — both online and in-store — where curiosity and imagination thrive. What started as a small shelf in Thimphu has grown into thousands of titles and a community of 120,000+ readers.</p>
+    <a href="categorypage.html" class="btn-cta">Browse Our Collection</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><span class="num">50K+</span><span class="lbl">Books in Stock</span></div>
+    <div class="stat-card"><span class="num">120K</span><span class="lbl">Happy Readers</span></div>
+    <div class="stat-card"><span class="num">15+</span><span class="lbl">Years of Service</span></div>
+    <div class="stat-card"><span class="num">200+</span><span class="lbl">Genres</span></div>
+  </div>
+
+  <div class="about-card">
+    <h2>🎯 Our Mission</h2>
+    <div class="accent-bar"></div>
+    <p>We believe every person deserves access to knowledge and stories that inspire. Our mission is simple: make books accessible, affordable, and delightful to discover — for readers of every age and background.</p>
+    <p>We partner with local and international publishers to bring you the widest selection, and our team personally curates picks to help you find your next favourite read.</p>
+  </div>
+
+  <div class="about-card">
+    <h2>👥 Meet the Team</h2>
+    <div class="accent-bar"></div>
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="team-avatar"><img src="pic4.jpeg" alt="Tshering Nidup"></div>
+        <div class="team-name">Tshering Nidup</div><div class="team-role">Founder & CEO</div>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar"><img src="pic1.jpeg" alt="Tsheltrim Norbu"></div>
+        <div class="team-name">Tsheltrim Norbu</div><div class="team-role">Head of Tech</div>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar"><img src="pic3.jpeg" alt="Jigme Phuntsho"></div>
+        <div class="team-name">Jigme Phuntsho</div><div class="team-role">Creative Director</div>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar"><img src="pic2.jpeg" alt="Thinley Dorji"></div>
+        <div class="team-name">Thinley Dorji</div><div class="team-role">Logistics</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <h2>📬 Get in Touch</h2>
+    <div class="accent-bar"></div>
+    <p>We'd love to hear from you — whether it's a book recommendation, a business inquiry, or just a hello.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Thimphu, Bhutan</div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> hello@bookstore.bt</div>
+      <div class="contact-item"><i class="fas fa-phone"></i> +975 17 000 123</div>
+      <div class="contact-item"><i class="fas fa-clock"></i> Mon–Sat, 9am–6pm</div>
+    </div>
+    <div class="socials">
+      <a href="#" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="tw" title="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="categorypage.html">Categories</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="categorypage.html">New Arrivals</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="categorypage.html">Our Stores</a></li>
+          <li><a href="categorypage.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="categorypage.html">Fiction</a></li>
+          <li><a href="categorypage.html">Non-Fiction</a></li>
+          <li><a href="categorypage.html">Textbooks</a></li>
+          <li><a href="categorypage.html">Childern</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="aboutus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Shipping Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookStore. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories – BookStore</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: #f4f6f9; }
+
+.page-wrapper {
+  max-width: 1100px; margin: 2rem auto; padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "search search" "sidebar books";
+  gap: 1.5rem;
+}
+
+/* Search (visual only) */
+.search-area { grid-area: search; position: relative; }
+.search-area input {
+  width: 100%; padding: 11px 16px 11px 42px;
+  border: 2px solid #e0e0e0; border-radius: 30px;
+  font-size: .95rem; font-family: 'DM Sans', sans-serif;
+  background: #fff; outline: none;
+}
+.search-area::before {
+  content: '🔍'; position: absolute;
+  left: 14px; top: 50%; transform: translateY(-50%); font-size: .9rem;
+}
+
+/* Category Filter Radios - Hidden */
+.cat-filter { display: none; }
+
+/* Sidebar */
+.sidebar {
+  grid-area: sidebar; background: #fff;
+  border-radius: 12px; padding: 1rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  align-self: start; position: sticky; top: 80px;
+}
+.sidebar h6 {
+  font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .1em; color: #aaa; margin-bottom: 10px; padding: 0 8px;
+}
+
+/* Category Button Labels */
+.cat-btn {
+  display: block; width: 100%; text-align: left;
+  padding: 9px 12px; border-radius: 8px;
+  font-size: .88rem; font-family: 'DM Sans', sans-serif;
+  margin-bottom: 3px; transition: .2s; color: #333;
+  cursor: pointer; background: none; border: none;
+}
+.cat-btn:hover { background: #f4f6f9; color: #1e2a38; }
+
+/* Active state for checked radio */
+.cat-filter:checked + .cat-btn {
+  background: #1e2a38; color: #f59e0b; font-weight: 600;
+}
+
+/* Book grid */
+.book-grid-area { grid-area: books; }
+.sort-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem;
+}
+.sort-bar span { font-size: .85rem; color: #888; }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.2rem;
+}
+
+.book-item { display: grid; }
+
+/* Hide all books by default when a filter is selected */
+#filter-fiction:checked ~ .book-grid-area .book-grid .book-item:not([data-category="fiction"]),
+#filter-nonfiction:checked ~ .book-grid-area .book-grid .book-item:not([data-category="nonfiction"]),
+#filter-textbook:checked ~ .book-grid-area .book-grid .book-item:not([data-category="textbook"]),
+#filter-children:checked ~ .book-grid-area .book-grid .book-item:not([data-category="children"]),
+#filter-scifi:checked ~ .book-grid-area .book-grid .book-item:not([data-category="scifi"]),
+#filter-anime-mov:checked ~ .book-grid-area .book-grid .book-item:not([data-category="anime-mov"]) {
+  display: none;
+}
+
+.book-card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07); transition: .3s;
+  display: flex; flex-direction: column;
+}
+.book-card:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.book-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+
+.book-cover-fallback {
+  height: 140px; background: linear-gradient(135deg,#dfe6e9,#b2bec3);
+  display: flex; align-items: center; justify-content: center;
+  color: #999; font-size: .85rem;
+}
+.book-info { padding: .85rem; flex: 1; display: flex; flex-direction: column; }
+.book-cat-tag {
+  display: inline-block; font-size: .68rem; text-transform: uppercase;
+  letter-spacing: .06em; color: #888; background: #f4f6f9;
+  padding: 2px 7px; border-radius: 10px; margin-bottom: .4rem;
+}
+.book-title { font-size: .85rem; font-weight: 700; color: #1e2a38; margin-bottom: .3rem; line-height: 1.35; flex: 1; }
+.book-price { color: #27ae60; font-weight: 700; font-size: .88rem; margin-bottom: .55rem; }
+.btn-cart-grid {
+  display: block; text-align: center; text-decoration: none;
+  background: #1e2a38; color: #fff;
+  border-radius: 6px; padding: .38rem; font-size: .78rem;
+  transition: .2s; font-family: 'DM Sans', sans-serif;
+  border: none; cursor: pointer;
+}
+.btn-cart-grid:hover { background: #f59e0b; color: #1e2a38; }
+
+@media (max-width: 640px) {
+  .page-wrapper { grid-template-columns: 1fr; grid-template-areas: "search" "sidebar" "books"; }
+  .sidebar { position: static; }
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle" style="display:none">
+<nav>
+  <a href="homepage.html" class="logo">📚 BookStore</a>
+  <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+  <ul class="nav-links">
+    <li><a href="homepage.html">Home</a></li>
+    <li><a href="categorypage.html" class="active">Categories</a></li>
+    <li><a href="bestseller.html">Best Sellers</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="Cart.html">Cart 🛒</a></li>
+    <li><a href="aboutme.html">About Me</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="search-area">
+    <input type="text" placeholder="Search books by title...">
+  </div>
+
+  <!-- Hidden Filter Radios -->
+  <input type="radio" id="filter-all" name="category" class="cat-filter" checked>
+  <input type="radio" id="filter-fiction" name="category" class="cat-filter">
+  <input type="radio" id="filter-nonfiction" name="category" class="cat-filter">
+  <input type="radio" id="filter-textbook" name="category" class="cat-filter">
+  <input type="radio" id="filter-children" name="category" class="cat-filter">
+  <input type="radio" id="filter-scifi" name="category" class="cat-filter">
+  <input type="radio" id="filter-anime-mov" name="category" class="cat-filter">
+
+  <div class="sidebar">
+    <h6>Categories</h6>
+    <label for="filter-all" class="cat-btn">📚 All</label>
+    <label for="filter-fiction" class="cat-btn">📖 Fiction</label>
+    <label for="filter-nonfiction" class="cat-btn">📰 Non-Fiction</label>
+    <label for="filter-textbook" class="cat-btn">📐 Textbook</label>
+    <label for="filter-children" class="cat-btn">🧒 Children</label>
+    <label for="filter-scifi" class="cat-btn">🚀 Sci-Fiction</label>
+    <label for="filter-anime-mov" class="cat-btn">🎬 Animation & Movies</label>
+  </div>
+
+  <div class="book-grid-area">
+    <div class="sort-bar">
+      <span>Showing 18 books</span>
+    </div>
+
+    <div class="book-grid">
+
+      <!-- FICTION -->
+      <div class="book-item" data-category="fiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="fic1.jpg" alt="Theo of Golden">
+          <div class="book-info">
+            <span class="book-cat-tag">Fiction</span>
+            <div class="book-title">Theo of Golden</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="fiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="fic2.jpg" alt="The Radiant Dark">
+          <div class="book-info">
+            <span class="book-cat-tag">Fiction</span>
+            <div class="book-title">The Radiant Dark</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="fiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="fic3.jpg" alt="Between Two Fires">
+          <div class="book-info">
+            <span class="book-cat-tag">Fiction</span>
+            <div class="book-title">Between Two Fires</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON-FICTION -->
+      <div class="book-item" data-category="nonfiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="nonfic1.jpg" alt="Stop in the Name of God">
+          <div class="book-info">
+            <span class="book-cat-tag">Non-Fiction</span>
+            <div class="book-title">Stop, in the Name of God</div>
+            <div class="book-price">Nu. 550</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="nonfiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="nonfic2.jpg" alt="The Wager">
+          <div class="book-info">
+            <span class="book-cat-tag">Non-Fiction</span>
+            <div class="book-title">The Wager: Shipwreck, Mutiny and Murder</div>
+            <div class="book-price">Nu. 600</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="nonfiction">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="nonfic3.jpg" alt="The Meaning of Your Life">
+          <div class="book-info">
+            <span class="book-cat-tag">Non-Fiction</span>
+            <div class="book-title">The Meaning of Your Life</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTBOOK -->
+      <div class="book-item" data-category="textbook">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="text1.jpg" alt="Guyton Hall Medical Physiology">
+          <div class="book-info">
+            <span class="book-cat-tag">Textbook</span>
+            <div class="book-title">Guyton & Hall Medical Physiology</div>
+            <div class="book-price">Nu. 300</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="textbook">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="text2.jpg" alt="The American Yawp">
+          <div class="book-info">
+            <span class="book-cat-tag">Textbook</span>
+            <div class="book-title">The American Yawp: U.S. History Vol. 2</div>
+            <div class="book-price">Nu. 300</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="textbook">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="text3.jpg" alt="Wealth of Nations">
+          <div class="book-info">
+            <span class="book-cat-tag">Textbook</span>
+            <div class="book-title">Wealth of Nations</div>
+            <div class="book-price">Nu. 300</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHILDREN -->
+      <div class="book-item" data-category="children">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="ch2.jpg" alt="Odder">
+          <div class="book-info">
+            <span class="book-cat-tag">Children</span>
+            <div class="book-title">Odder</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="children">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="ch1.jpg" alt="I Am Rebel">
+          <div class="book-info">
+            <span class="book-cat-tag">Children</span>
+            <div class="book-title">I Am Rebel</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="children">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="ch3.jpg" alt="Goodnight Moon">
+          <div class="book-info">
+            <span class="book-cat-tag">Children</span>
+            <div class="book-title">Goodnight Moon</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCI-FI -->
+      <div class="book-item" data-category="scifi">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="sci1.jpg" alt="Red Rising">
+          <div class="book-info">
+            <span class="book-cat-tag">Sci-Fiction</span>
+            <div class="book-title">Red Rising</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="scifi">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="sci2.jpg" alt="Stormside">
+          <div class="book-info">
+            <span class="book-cat-tag">Sci-Fiction</span>
+            <div class="book-title">Stormside</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="scifi">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="sci3.jpg" alt="Starside">
+          <div class="book-info">
+            <span class="book-cat-tag">Sci-Fiction</span>
+            <div class="book-title">Starside</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIMATION -->
+      <div class="book-item" data-category="anime-mov">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="mv1.jpg" alt="Masters of the Universe">
+          <div class="book-info">
+            <span class="book-cat-tag">Animation</span>
+            <div class="book-title">The Art of Masters of the Universe</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="anime-mov">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="mv2.jpg" alt="Dracula">
+          <div class="book-info">
+            <span class="book-cat-tag">Animation</span>
+            <div class="book-title">Dracula [Blu-ray]</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-item" data-category="anime-mov">
+        <div class="book-card" onclick="location.href='booksdetails.html'">
+          <img src="mv3.jpg" alt="Jujutsu Kaisen Vol. 1">
+          <div class="book-info">
+            <span class="book-cat-tag">Animation</span>
+            <div class="book-title">Jujutsu Kaisen, Vol. 1</div>
+            <div class="book-price">Nu. 500</div>
+            <a href="Cart.html" class="btn-cart-grid">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="categorypage.html">Categories</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="categorypage.html">New Arrivals</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="categorypage.html">Our Stores</a></li>
+          <li><a href="categorypage.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="categorypage.html">Fiction</a></li>
+          <li><a href="categorypage.html">Non-Fiction</a></li>
+          <li><a href="categorypage.html">Textbooks</a></li>
+          <li><a href="categorypage.html">Childern</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="aboutus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Shipping Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookStore. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

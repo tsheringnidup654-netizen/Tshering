@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookStore – Home</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+
+/* HERO*/
+.hero-section {
+  background: linear-gradient(135deg,#1e2a38 0%,#2d3f54 60%,#1e2a38 100%);
+  padding: 5rem 0 4rem; position: relative; overflow: hidden;
+}
+.hero-section::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-section h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem); color:#fff; line-height:1.2;
+}
+.hero-section h1 span { color:#f59e0b; }
+.hero-section p { color:rgba(255,255,255,.7); font-size:1.05rem; }
+.hero-stats { display:flex; gap:2rem; margin-top:2rem; flex-wrap:wrap; }
+.hero-stat span:first-child { font-family:'Playfair Display',serif; font-size:1.6rem; color:#f59e0b; display:block; }
+.hero-stat span:last-child  { font-size:.8rem; color:rgba(255,255,255,.55); }
+/* search bar — visual only, clicking button goes to category page */
+.search-wrapper { max-width:600px; display:flex; }
+.search-wrapper input {
+  flex:1; border:none; padding:.8rem 1.2rem;
+  font-size:.95rem; border-radius:8px 0 0 8px;
+  font-family:'DM Sans',sans-serif; outline:none;
+}
+.search-btn {
+  background:#f59e0b; color:#1e2a38;
+  padding:0 1.5rem; border-radius:0 8px 8px 0;
+  font-weight:700; font-size:.95rem;
+  display:flex; align-items:center; gap:.4rem;
+  text-decoration:none; transition:.2s; white-space:nowrap;
+}
+.search-btn:hover { background:#d97706; color:#1e2a38; }
+
+/* ── CSS-ONLY CAROUSEL ── */
+.carousel-radios { display:none; }
+.carousel-section { padding:2.5rem 0 1rem; }
+.css-carousel {
+  position:relative; border-radius:14px;
+  overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.15);
+}
+.slides { display:flex; transition:.5s ease; }
+.slide { min-width:100%; }
+.slide img { width:100%; height:300px; object-fit:cover; display:block; }
+#s1:checked ~ .carousel-section .slides { transform:translateX(0%); }
+#s2:checked ~ .carousel-section .slides { transform:translateX(-100%); }
+#s3:checked ~ .carousel-section .slides { transform:translateX(-200%); }
+.carousel-arrows {
+  position:absolute; top:50%; width:100%;
+  display:flex; justify-content:space-between;
+  transform:translateY(-50%); padding:0 .75rem; pointer-events:none;
+}
+.carousel-arrows label {
+  pointer-events:all; background:rgba(255,255,255,.85);
+  border-radius:50%; width:36px; height:36px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:1rem; transition:.2s; font-weight:700;
+}
+.carousel-arrows label:hover { background:#fff; }
+.carousel-dots { text-align:center; padding:.7rem 0 0; }
+.carousel-dots label {
+  display:inline-block; width:10px; height:10px;
+  border-radius:50%; background:#ccc; margin:0 4px; cursor:pointer; transition:.2s;
+}
+#s1:checked ~ .carousel-section .carousel-dots label[for="s1"],
+#s2:checked ~ .carousel-section .carousel-dots label[for="s2"],
+#s3:checked ~ .carousel-section .carousel-dots label[for="s3"] { background:#1e2a38; }
+@media(max-width:576px){ .slide img { height:180px; } }
+
+/* ── BOOK CARDS ── */
+.book-card-wrap { transition:.3s; }
+.book-card-wrap:hover { transform:translateY(-6px); }
+.book-card-wrap .card {
+  border:none; border-radius:12px;
+  box-shadow:0 2px 12px rgba(0,0,0,.08); overflow:hidden; height:100%;
+}
+.book-card-wrap .card-img-top { height:200px; object-fit:cover; width:100%; }
+.card-title { font-size:.88rem; font-weight:700; color:#1e2a38; }
+.price-tag { color:#27ae60; font-weight:700; font-size:.9rem; }
+.btn-add-cart {
+  display:block; text-align:center;
+  background:#1e2a38; color:#fff;
+  border-radius:6px; padding:.45rem .8rem; font-size:.82rem;
+  transition:.2s; width:100%; text-decoration:none;
+}
+.btn-add-cart:hover { background:#f59e0b; color:#1e2a38; }
+
+/*BESTSELLERS*/
+.bestseller-section { background:#fff; padding:3.5rem 0; }
+.bs-book-card {
+  display:grid; grid-template-columns:90px 1fr; gap:.75rem;
+  background:#fff; border:1px solid #eee; border-radius:10px;
+  padding:1rem; transition:.25s; text-decoration:none; color:inherit;
+  cursor:pointer;
+}
+.bs-book-card:hover { box-shadow:0 6px 20px rgba(0,0,0,.1); transform:translateY(-3px); border-color:#f59e0b; }
+.bs-cover { border-radius:6px; overflow:hidden; height:110px; background:#dfe6e9; flex-shrink:0; }
+.bs-cover img { width:100%; height:110px; object-fit:cover; display:block; }
+.bs-rank { font-family:'Playfair Display',serif; font-size:1.1rem; color:#f59e0b; font-weight:700; }
+.bs-title { font-size:.88rem; font-weight:700; color:#1e2a38; margin:.2rem 0; line-height:1.3; }
+.bs-author { font-size:.78rem; color:#888; margin-bottom:.4rem; }
+.bs-price { color:#27ae60; font-weight:700; font-size:.88rem; }
+.btn-bs-cart {
+  display:inline-block; text-decoration:none; text-align:center;
+  background:#1e2a38; color:#fff;
+  border-radius:6px; padding:.32rem .7rem; font-size:.76rem;
+  transition:.2s; margin-top:.4rem;
+}
+.btn-bs-cart:hover { background:#f59e0b; color:#1e2a38; }
+
+/*CATEGORIES */
+.categories-section { padding:3rem 0; }
+.cat-card {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:.6rem;
+  background:#fff; border-radius:12px; padding:1.2rem .75rem;
+  text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.06);
+  transition:.25s; border:2px solid transparent;
+  text-decoration:none; color:#1e2a38;
+}
+.cat-card:hover { border-color:#f59e0b; transform:translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,.1); }
+.cat-card img { width:52px; height:52px; object-fit:cover; border-radius:8px; margin:0 auto; }
+.cat-label { font-size:.82rem; font-weight:700; }
+
+/*PROMO BANNER */
+.promo-banner {
+  background:linear-gradient(135deg,#1e2a38,#2d3f54);
+  border-radius:16px; padding:2.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:1.5rem; margin:2rem 0;
+}
+.promo-banner h3 { font-family:'Playfair Display',serif; color:#fff; font-size:1.5rem; }
+.promo-banner p { color:rgba(255,255,255,.65); font-size:.9rem; margin-top:.3rem; }
+.btn-promo {
+  display:inline-block; text-decoration:none;
+  background:#f59e0b; color:#1e2a38;
+  border-radius:8px; padding:.75rem 1.8rem;
+  font-weight:700; font-size:.95rem; transition:.2s; white-space:nowrap;
+}
+.btn-promo:hover { background:#d97706; color:#1e2a38; }
+</style>
+</head>
+<body>
+
+<!-- CSS hamburger toggle -->
+<input type="checkbox" id="nav-toggle" style="display:none">
+
+<nav>
+  <a href="homepage.html" class="logo">📚 BookStore</a>
+  <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+  <ul class="nav-links">
+    <li><a href="homepage.html" class="active">Home</a></li>
+    <li><a href="categorypage.html">Categories</a></li>
+    <li><a href="bestseller.html">Best Sellers</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="Cart.html">Cart 🛒</a></li>
+    <li><a href="aboutme.html">About Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1>Discover Your Next<br><span>Great Read</span></h1>
+        <p class="mt-3 mb-4">Thousands of titles — from timeless classics to the latest releases.</p>
+        <div class="search-wrapper">
+          <input type="text" placeholder="Search by title or author...">
+          <a href="categorypage.html" class="search-btn">🔍 Search</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span>10K+</span><span>Books</span></div>
+          <div class="hero-stat"><span>50+</span><span>Genres</span></div>
+          <div class="hero-stat"><span>Fast</span><span>Delivery</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CSS-ONLY CAROUSEL -->
+<input type="radio" name="slide" id="s1" class="carousel-radios" checked style="display:none">
+<input type="radio" name="slide" id="s2" class="carousel-radios" style="display:none">
+<input type="radio" name="slide" id="s3" class="carousel-radios" style="display:none">
+
+<section class="carousel-section">
+  <div class="container">
+    <div class="css-carousel">
+      <div class="slides">
+        <div class="slide"><img src="https://picsum.photos/1200/300?random=10" alt="Banner 1"></div>
+        <div class="slide"><img src="https://picsum.photos/1200/300?random=20" alt="Banner 2"></div>
+        <div class="slide"><img src="https://picsum.photos/1200/300?random=30" alt="Banner 3"></div>
+      </div>
+      <div class="carousel-arrows">
+        <label for="s3">&#8592;</label>
+        <label for="s2">&#8594;</label>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BOOKS -->
+<section class="container my-5">
+  <h2 class="section-heading">Featured Books</h2>
+  <div class="row g-4">
+
+    <div class="col-6 col-md-3 book-card-wrap">
+      <div class="card shadow-sm h-100">
+        <img src="book1.jpg" class="card-img-top" alt="Project Hail Mary">
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">Project Hail Mary</h6>
+          <p class="text-success fw-bold">Nu. 500</p>
+          <a href="Cart.html" class="btn-add-cart mt-auto">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3 book-card-wrap">
+      <div class="card shadow-sm h-100">
+        <img src="book 2.jpg" class="card-img-top" alt="The Caretaker">
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">The Caretaker</h6>
+          <p class="text-success fw-bold">Nu. 650</p>
+          <a href="Cart.html" class="btn-add-cart mt-auto">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3 book-card-wrap">
+      <div class="card shadow-sm h-100">
+        <img src="book3.jpg" class="card-img-top" alt="Yesteryear">
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">Yesteryear</h6>
+          <p class="text-success fw-bold">Nu. 450</p>
+          <a href="Cart.html" class="btn-add-cart mt-auto">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3 book-card-wrap">
+      <div class="card shadow-sm h-100">
+        <img src="book4.jpg" class="card-img-top" alt="You Can Win">
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">You Can Win: A Step-by-Step Tool for Top Achievers</h6>
+          <p class="text-success fw-bold">Nu. 300</p>
+          <a href="Cart.html" class="btn-add-cart mt-auto">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="bestseller-section">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+      <h2 class="section-heading mb-0">🏆 Best Sellers This Week</h2>
+      <a href="bestseller.html" class="btn btn-sm btn-outline-dark">View All →</a>
+    </div>
+    <div class="row g-3">
+
+      <div class="col-md-6 col-lg-3">
+        <a href="booksdetails.html" class="bs-book-card">
+          <div class="bs-cover"><img src="fic2.jpg" alt="The Radiant Dark"></div>
+          <div>
+            <div class="bs-rank">#1</div>
+            <div class="bs-title">The Radiant Dark</div>
+            <div class="bs-author">by Alexandra Oliva</div>
+            <div class="bs-price">Nu. 500</div> 
+            <a href="Cart.html" class="btn-bs-cart" onclick="event.stopPropagation()">+ Cart</a>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="booksdetails.html" class="bs-book-card">
+          <div class="bs-cover"><img src="sci1.jpg" alt="Red Rising"></div>
+          <div>
+            <div class="bs-rank">#2</div>
+            <div class="bs-title">Red Rising</div>
+            <div class="bs-author">by Prince Brown</div>
+            <div class="bs-price">Nu. 650</div>
+            <a href="Cart.html" class="btn-bs-cart" onclick="event.stopPropagation()">+ Cart</a>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="booksdetails.html" class="bs-book-card">
+         <div class="bs-cover"><img src="mv3.jpg" alt="Jujutsu Kaisen, Vol. 1"></div>
+          <div>
+            <div class="bs-rank">#3</div>
+            <div class="bs-title">Jujutsu Kaisen, Vol. 1</div>
+            <div class="bs-author">by Gege Akutami</div>
+            <div class="bs-price">Nu. 700</div>
+            <a href="Cart.html" class="btn-bs-cart" onclick="event.stopPropagation()">+ Cart</a>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="booksdetails.html" class="bs-book-card">
+          <div class="bs-cover"><img src="ch1.jpg" alt="I Am Rebel"></div>
+          <div>
+            <div class="bs-rank">#4</div>
+            <div class="bs-title">I Am Rebel</div>
+            <div class="bs-author">by Ross Montgomery</div>
+            <div class="bs-price">Nu. 550</div>
+            <a href="Cart.html" class="btn-bs-cart" onclick="event.stopPropagation()">+ Cart</a>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="container">
+  <div class="promo-banner">
+    <div>
+      <h3>📦 Free Delivery on Orders Above Nu. 1000</h3>
+      <p>Shop more, save more — browse our full collection today.</p>
+    </div>
+    <a href="categorypage.html" class="btn-promo">Shop Now</a>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-heading">Browse by Category</h2>
+    <div class="row g-3">
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">📖</span><span class="cat-label">Fiction</span></a></div>
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">📰</span><span class="cat-label">Non-Fiction</span></a></div>
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">🎬</span><span class="cat-label">Animation</span></a></div>
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">🧒</span><span class="cat-label">Children</span></a></div>
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">📐</span><span class="cat-label">Textbook</span></a></div>
+      <div class="col-4 col-md-2"><a href="categorypage.html" class="cat-card"><span class="cat-icon">🚀</span><span class="cat-label">Sci-Fiction</span></a></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="categorypage.html">Categories</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="categorypage.html">New Arrivals</a></li>
+          <li><a href="bestseller.html">Best Sellers</a></li>
+          <li><a href="categorypage.html">Our Stores</a></li>
+          <li><a href="categorypage.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="categorypage.html">Fiction</a></li>
+          <li><a href="categorypage.html">Non-Fiction</a></li>
+          <li><a href="categorypage.html">Textbooks</a></li>
+          <li><a href="categorypage.html">Children</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="aboutus.html">Contact Us</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="Cart.html">Shipping Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookStore. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
